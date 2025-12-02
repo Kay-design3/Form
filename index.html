@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form class="main" id="form">
+        <h1>Form Validation</h1>
+        <div class="name">
+            <label for="name">Name</label>
+            <input id="name" placeholder="John Doe" required>
+            <p id="nError"></p>
+        </div>
+        <div class="email">
+            <label for="email">Email</label>
+            <input id="email" placeholder="johndoe@example.com" required>
+            <p id="eError"></p>
+        </div>
+        <div class="pasword">
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+            <p id="pError"></p>
+        </div>
+        <button id="submit" type="submit">Submit</button>
+        <p id="ok">Have an account? <a href="main.html">Sign in</a></p>
+    </form>
+<script src="script.js"></script>
+</body>
+</html>

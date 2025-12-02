@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form class="main" id="main">
+        <h1>Form Validation</h1>
+        <div class="name">
+            <label for="nameEmail">Name or Email</label>
+            <input id="nameEmail" required>
+            <p id="neError"></p>
+        </div>
+        <div class="pasword">
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+            <p id="pvError"></p>
+        </div>
+        <button id="submit" type="submit">Submit</button>
+        <p id="ok">Don't have an account? <a href="index.html">Sign up</a></p>
+    </form>
+<script >
+const Form = document.getElementById('main');
+
+    Form.addEventListener('submit', (event) =>{
+    event.preventDefault();
+
+const nameEmail = document.getElementById('nameEmail').value.trim();
+const neInput = document.getElementById('nameEmail');
+const pvInput = document.getElementById('password');
+const neError = document.getElementById('neError');
+const pvError = document.getElementById('pvError');
+let valid = true;
+
+    neError.textContent ="";
+    pvError.textContent ="";
+  
+const storedUser = JSON.parse(localStorage.getItem("user"));
+console.log(storedUser)
+
+    if (nameEmail === storedUser.email || nameEmail === storedUser.Name){
+        neError.textContent ="Valid";
+        neError.classList.add('valid');
+        neInput.classList.add('good')
+        valid = true;
+    } else{
+        neError.textContent ="Invalid name or email";
+        neError.classList.add('invalid');
+        neInput.classList.add('bad')
+        valid = false;        
+    }
+
+    if (pvError === storedUser.password){
+        pvError.textContent ="Password is valid";
+        pvError.classList.add('valid');
+        pvInput.classList.add('good')
+        valid = true;
+    } else {
+        pvError.textContent ="Password is invalid";
+        pvError.classList.add('invalid');
+        pvInput.classList.add('bad')
+        valid = false;
+    }
+
+  if ((nameEmail === storedUser.email || nameEmail === storedUser.name) && password === storedUser.password) {
+    alert(`Welcome back, ${storedUser.username}!`);
+  } else {
+    alert("Incorrect email or password ");
+  }
+  });
+</script>
+</body>
+</html>
